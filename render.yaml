@@ -1,0 +1,51 @@
+# ═══════════════════════════════════════════════════════════════
+#  SecretMusicBot - Render Deployment Configuration
+#  Deploy instantly to Render.com
+# ═══════════════════════════════════════════════════════════════
+
+services:
+  - type: worker
+    name: secret-music-bot
+    runtime: docker
+    plan: standard
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+        value: ""
+      - key: STRING_SESSION
+        sync: false
+        value: ""
+      - key: MONGODB_URI
+        sync: false
+      - key: BOT_USERNAME
+        value: SecretMusicBot
+      - key: OWNER_ID
+        value: "8787161568"
+      - key: OWNER_USERNAME
+        value: its_me_secret
+      - key: LOGS_CHANNEL_ID
+        value: "0"
+      - key: SUPPORT_GROUP
+        value: OliviaSupportChat
+      - key: SUPPORT_CHANNEL
+        value: OliviaBots
+      - key: MAX_QUEUE_SIZE
+        value: "200"
+      - key: DOWNLOAD_WORKERS
+        value: "4"
+      - key: CACHE_TTL_SECONDS
+        value: "3600"
+      - key: MAX_SONG_DURATION_MINUTES
+        value: "15"
+      - key: RUST_LOG
+        value: info
+    autoDeploy: true
+    numInstances: 1

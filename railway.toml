@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════
+#  SecretMusicBot - Railway Deployment Configuration
+#  Deploy instantly to Railway.app
+# ═══════════════════════════════════════════════════════════════
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "./Dockerfile"
+
+[deploy]
+startCommand = "./secret_music_bot"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+numReplicas = 1
+
+[deploy.envs]
+BOT_USERNAME = "SecretMusicBot"
+OWNER_ID = "8787161568"
+OWNER_USERNAME = "its_me_secret"
+SUPPORT_GROUP = "OliviaSupportChat"
+SUPPORT_CHANNEL = "OliviaBots"
+MAX_QUEUE_SIZE = "200"
+DOWNLOAD_WORKERS = "4"
+CACHE_TTL_SECONDS = "3600"
+MAX_SONG_DURATION_MINUTES = "15"
+RUST_LOG = "info"
